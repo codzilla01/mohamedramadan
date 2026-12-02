@@ -1,0 +1,30 @@
+/* Styleguide-only layout. Components themselves come from css/components.css. */
+.font-ar { font-family: var(--font-arabic); line-height: 1.9; letter-spacing: 0; }
+.sg-top { position: sticky; inset-block-start: 0; z-index: 20; background: rgb(8 20 38 / .92); backdrop-filter: blur(12px); border-block-end: 1px solid var(--line); }
+.sg-top__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: .8rem; }
+.sg-top nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: var(--fs-sm); color: var(--fg-muted); }
+.sg-top nav a:hover { color: var(--gold-300); }
+.sg-hero { padding-block: clamp(3rem, 6vw, 5rem); background: var(--navy-900); }
+.sg-hero h1 { font-size: var(--fs-h2); }
+.sg-hero p { color: var(--fg-muted); max-inline-size: 46rem; margin-block-start: 1rem; }
+.sg-sec { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.sg-sec h2 { font-size: var(--fs-h3); margin-block-end: .4rem; }
+.sg-sec > .container > p { color: var(--fg-muted); margin-block-end: 1.75rem; max-inline-size: 48rem; }
+.sg-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.sg-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.sg-swatch { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--card-bg); }
+.sg-swatch i { display: block; block-size: 4.5rem; }
+.sg-swatch div { padding: .75rem .9rem; font-size: var(--fs-xs); line-height: 1.5; color: var(--fg-muted); }
+.sg-swatch b { display: block; color: var(--fg); font-size: var(--fs-sm); }
+.sg-swatch code, .sg-code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: .8em; }
+.sg-type > * + * { margin-block-start: 1rem; }
+.sg-type small { display: block; color: var(--fg-subtle); font-size: var(--fs-xs); font-family: ui-monospace, Menlo, monospace; letter-spacing: 0; text-transform: none; margin-block-end: .15rem; }
+.sg-box { display: grid; place-items: center; inline-size: 5.5rem; block-size: 5.5rem; border: 1px solid var(--gold-500); background: rgb(201 169 110 / .12); font-size: var(--fs-xs); color: var(--fg); text-align: center; }
+.sg-icons { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+.sg-icon { display: grid; justify-items: center; gap: .5rem; padding: 1rem .5rem; border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-xs); color: var(--fg-muted); text-align: center; }
+.sg-icon .icon { inline-size: 1.75rem; block-size: 1.75rem; color: var(--accent); }
+.sg-icon--emblem .icon { stroke-width: 4; }
+.sg-split { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.sg-panel { padding: 1.5rem; border-radius: var(--r-lg); background: var(--bg); color: var(--fg); border: 1px solid var(--line); display: grid; gap: 1rem; align-content: start; }
+.sg-rules li { padding-block: .6rem; border-block-end: 1px solid var(--line); }
+.sg-rules code { color: var(--accent-text); }

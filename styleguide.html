@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design System | Mohamed Ramadan</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/styleguide.css">
+</head>
+<body>
+<!--sprite:start-->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Brand emblem: scales of justice -->
+    <symbol id="i-emblem" viewBox="0 0 64 64"><circle cx="32" cy="13.5" r="2.4" fill="currentColor" stroke="none"/><path d="M32 17v31M22 50.5h20M15 22.5h34M15.5 22.5 9.5 37M15.5 22.5 21.5 37M48.5 22.5 42.5 37M48.5 22.5 54.5 37M8 37h15a7.5 7.5 0 0 1-15 0zM41 37h15a7.5 7.5 0 0 1-15 0z"/></symbol>
+    <!-- Practice areas -->
+    <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 4v16M7.5 20h9M4.5 7.5h15"/><circle cx="12" cy="3.6" r=".9"/><path d="m5 7.5-2.4 5.8M5 7.5l2.4 5.8M19 7.5l-2.4 5.8M19 7.5l2.4 5.8M2.4 13.3h5a2.5 2.5 0 0 1-5 0zM16.6 13.3h5a2.5 2.5 0 0 1-5 0z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18M10.5 12v2.5h3V12"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M5 15a7 7 0 0 1 14 0"/><path d="M2.8 15h18.4v3H2.8zM12 8.2V15M8.6 9.6 9.6 15M15.4 9.6 14.4 15"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14h6"/><path d="M9 18c.9-1.4 1.6-1.4 2.2 0s1.5 1.1 2.4-.4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15M2.5 21h19M8 9.5h2M14 9.5h2M8 13.5h2M14 13.5h2M10.5 21v-4h3v4"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><path d="m3 16.5 6-6 4 4 8-9M15.5 5.5H21V11M3 21h18"/></symbol>
+    <symbol id="i-shield-lock" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.8c0 4.7 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.5 7.5-9.2V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.6a2 2 0 0 1 4 0V11"/></symbol>
+    <!-- Interface -->
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 16.8h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48a9 9 0 0 1-1.65-2.06c-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.8c0 4.7 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.5 7.5-9.2V6z"/><path d="m8.8 12 2.4 2.4 4.2-4.6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.2h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 15.5h6"/></symbol>
+  </defs>
+</svg>
+<!--sprite:end-->
+
+<header class="sg-top theme-dark">
+  <div class="container container--wide sg-top__bar">
+    <strong>Design System · Mohamed Ramadan</strong>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#colors">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space &amp; shape</a></li>
+        <li><a href="#buttons">Buttons</a></li><li><a href="#forms">Forms</a></li><li><a href="#surfaces">Surfaces</a></li>
+        <li><a href="#icons">Icons</a></li><li><a href="#rules">Rules</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn btn--sm btn--outline" id="sg-dir" aria-pressed="false">Toggle RTL (Arabic)</button>
+  </div>
+</header>
+
+<main>
+<section class="sg-hero theme-dark">
+  <div class="container">
+    <p class="eyebrow">Reusable design system</p>
+    <h1>Luxury editorial · modern legal · subtle glass</h1>
+    <p>Everything on the website is built from the tokens and components below. Colours, type, spacing, radius, elevation and motion live in <span class="sg-code">css/tokens.css</span>; components only read tokens and the surrounding <span class="sg-code">.theme-*</span> scope, so any section can switch between dark and light without new CSS. Use the toggle to see the same components mirrored for Arabic.</p>
+  </div>
+</section>
+
+<!-- ============================ COLOUR ============================ -->
+<section class="sg-sec theme-dark" id="colors">
+  <div class="container">
+    <h2>Colour</h2>
+    <p>Brand colours are fixed by the brief; surrounding neutrals are derived. Gold is for accents and buttons; on ivory, text uses the darker <b>gold-700</b> to stay above WCAG AA (verified by <span class="sg-code">node tools/build.js</span>).</p>
+    <div class="sg-grid">
+      <div class="sg-swatch"><i style="background:var(--navy-900)"></i><div><b>Deep Navy · navy-900</b><code data-token="--navy-900"></code><br>Primary dark surface</div></div>
+      <div class="sg-swatch"><i style="background:var(--navy-700)"></i><div><b>Secondary Navy · navy-700</b><code data-token="--navy-700"></code><br>Raised dark surface</div></div>
+      <div class="sg-swatch"><i style="background:var(--navy-950)"></i><div><b>navy-950</b><code data-token="--navy-950"></code><br>Footer, contact</div></div>
+      <div class="sg-swatch"><i style="background:var(--gold-500)"></i><div><b>Gold · gold-500</b><code data-token="--gold-500"></code><br>Accent, buttons, rules</div></div>
+      <div class="sg-swatch"><i style="background:var(--gold-300)"></i><div><b>Light Gold · gold-300</b><code data-token="--gold-300"></code><br>Accent text on navy</div></div>
+      <div class="sg-swatch"><i style="background:var(--gold-700)"></i><div><b>gold-700</b><code data-token="--gold-700"></code><br>Accent text on ivory (5.5:1)</div></div>
+      <div class="sg-swatch"><i style="background:var(--ivory-100)"></i><div><b>Ivory · ivory-100</b><code data-token="--ivory-100"></code><br>Light surface</div></div>
+      <div class="sg-swatch"><i style="background:var(--ivory-200)"></i><div><b>ivory-200</b><code data-token="--ivory-200"></code><br>Alternate light surface</div></div>
+      <div class="sg-swatch"><i style="background:var(--white-text)"></i><div><b>Primary text · white-text</b><code data-token="--white-text"></code><br>Text on dark</div></div>
+      <div class="sg-swatch"><i style="background:var(--ink-900)"></i><div><b>ink-900</b><code data-token="--ink-900"></code><br>Text on ivory</div></div>
+      <div class="sg-swatch"><i style="background:var(--ink-600)"></i><div><b>ink-600</b><code data-token="--ink-600"></code><br>Muted text on ivory (6.9:1)</div></div>
+      <div class="sg-swatch"><i style="background:var(--danger-on-light)"></i><div><b>danger-on-light</b><code data-token="--danger-on-light"></code><br>Errors on ivory</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TYPE ============================ -->
+<section class="sg-sec theme-light" id="type">
+  <div class="container">
+    <h2>Typography</h2>
+    <p>Inter for English and French, IBM Plex Sans Arabic for Arabic (both self-hosted). Arabic never uses letter-spacing or uppercase, and gets taller line-height — handled by tokens, switched on <span class="sg-code">html[lang="ar"]</span>. French uses non-breaking spaces before <b>? ! : ;</b> and inside « ».</p>
+    <div class="sg-type">
+      <div><small>--fs-display · 700</small><div style="font-size:var(--fs-display);font-weight:700;line-height:1.1;letter-spacing:var(--tracking-tight)">Protection &amp; Defense</div></div>
+      <div><small>--fs-h2 · 700</small><div style="font-size:var(--fs-h2);font-weight:700;line-height:1.2">Seven legal specialties</div></div>
+      <div><small>--fs-h3 · 700</small><div style="font-size:var(--fs-h3);font-weight:700">Contracts &amp; Legal Consultancy</div></div>
+      <div><small>--fs-md · 400</small><div style="font-size:var(--fs-md)">Clear legal advice and professional representation.</div></div>
+      <div><small>--fs-base · 400</small><div>Body copy sits at 1rem with a 1.7 line-height for comfortable reading.</div></div>
+      <div><small>eyebrow</small><div class="eyebrow">§ 02 · Practice areas</div></div>
+      <div class="font-ar" lang="ar" dir="rtl"><small style="direction:ltr">Arabic · IBM Plex Sans Arabic</small><div style="font-size:2.4rem;font-weight:700;line-height:1.4">سبعة تخصصات قانونية بنهج واحد صارم</div><div style="font-size:1.0625rem">استشارات قانونية واضحة وتمثيل مهني في القضايا المدنية والتجارية والعمالية.</div></div>
+      <div lang="fr"><small>French typography</small><div>Quelle spécialité correspond à votre dossier&nbsp;? — «&nbsp;Droit civil&nbsp;»</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SPACE & SHAPE ============================ -->
+<section class="sg-sec theme-dark" id="space">
+  <div class="container">
+    <h2>Space, shape, elevation &amp; motion</h2>
+    <p>4-px base scale. Radii are paired with the 24px card radius. Motion uses two easings and four durations, all disabled under <span class="sg-code">prefers-reduced-motion</span>.</p>
+    <div class="sg-row" style="margin-block-end:1.5rem">
+      <div class="sg-box" style="border-radius:var(--r-xs)">r-xs<br>6</div>
+      <div class="sg-box" style="border-radius:var(--r-sm)">r-sm<br>10</div>
+      <div class="sg-box" style="border-radius:var(--r-md)">r-md<br>16</div>
+      <div class="sg-box" style="border-radius:var(--r-lg)">r-lg<br>24</div>
+      <div class="sg-box" style="border-radius:var(--r-xl)">r-xl<br>36</div>
+      <div class="sg-box" style="border-radius:999px 999px var(--r-xl) var(--r-xl);inline-size:5.5rem">arch</div>
+    </div>
+    <div class="sg-row" style="margin-block-end:1.5rem">
+      <div class="sg-box" style="box-shadow:var(--shadow-sm);border-radius:var(--r-md)">shadow-sm</div>
+      <div class="sg-box" style="box-shadow:var(--shadow-md);border-radius:var(--r-md)">shadow-md</div>
+      <div class="sg-box" style="box-shadow:var(--shadow-lg);border-radius:var(--r-md)">shadow-lg</div>
+      <div class="sg-box" style="box-shadow:var(--shadow-gold);border-radius:var(--r-md)">shadow-gold</div>
+      <div class="sg-box glass" style="border-radius:var(--r-md)">glass</div>
+    </div>
+    <ul class="sg-rules">
+      <li><code>--space-1…9</code> 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 px &nbsp;·&nbsp; <code>--section-y</code> fluid 72–136 px &nbsp;·&nbsp; <code>--gutter</code> fluid 20–48 px</li>
+      <li><code>--ease</code> <span data-token="--ease"></span> &nbsp;·&nbsp; <code>--dur-1…4</code> <span data-token="--dur-1"></span> · <span data-token="--dur-2"></span> · <span data-token="--dur-3"></span> · <span data-token="--dur-4"></span></li>
+      <li><code>--header-h</code> <span data-token="--header-h"></span> &nbsp;·&nbsp; <code>--bar-h</code> <span data-token="--bar-h"></span> (mobile bottom bar)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ BUTTONS ============================ -->
+<section class="sg-sec theme-light" id="buttons">
+  <div class="container">
+    <h2>Buttons, chips &amp; notices</h2>
+    <p>One primary action per view (gold). Outline for secondary. Minimum height 44px; touch targets never smaller.</p>
+    <div class="sg-split">
+      <div class="sg-panel theme-dark">
+        <div class="sg-row">
+          <a class="btn btn--lg" href="#buttons">Primary <svg class="icon icon--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline btn--lg" href="#buttons">Outline</a>
+        </div>
+        <div class="sg-row">
+          <a class="btn" href="#buttons"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="btn btn--sm" href="#buttons">Small</a>
+          <a class="btn" href="#buttons" aria-disabled="true">Disabled</a>
+        </div>
+        <div class="sg-row"><span class="chip">Cybercrime</span><a class="link-arrow" href="#buttons">Read article <svg class="icon icon--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <p class="notice"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><strong>Professional notice.</strong> Notices sit on a gold left rule.</span></p>
+      </div>
+      <div class="sg-panel theme-light">
+        <div class="sg-row">
+          <a class="btn btn--lg" href="#buttons">Primary <svg class="icon icon--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline btn--lg" href="#buttons">Outline</a>
+          <a class="btn btn--dark" href="#buttons">Dark</a>
+        </div>
+        <div class="sg-row"><span class="chip">Contracts</span><a class="link-arrow" href="#buttons">Read article <svg class="icon icon--dir" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <ul class="check-list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Check-list item on light</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Accent colour follows the theme</span></li></ul>
+        <p class="notice notice--warn"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Warning notice for sensitive data.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FORMS ============================ -->
+<section class="sg-sec theme-dark theme-navy" id="forms">
+  <div class="container">
+    <h2>Form controls</h2>
+    <p>Native controls, fully keyboard-operable. Radio “choice cards” keep the real input focusable and show a 3px focus ring.</p>
+    <div class="sg-split">
+      <div class="sg-panel">
+        <div class="field"><label class="field__label" for="sg-in">Text input</label><input class="input" id="sg-in" placeholder="Placeholder"><p class="field__hint">Hint text sits below.</p></div>
+        <div class="field"><label class="field__label" for="sg-sel">Select</label><select class="select" id="sg-sel"><option>Egypt</option><option>Saudi Arabia</option></select></div>
+        <div class="field field--invalid"><label class="field__label" for="sg-ta">Textarea · invalid</label><textarea class="textarea" id="sg-ta" rows="3"></textarea><p class="field__error"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Please write at least 20 characters.</p></div>
+      </div>
+      <div class="sg-panel" role="radiogroup" aria-label="Choice cards demo">
+        <label class="choice"><input type="radio" name="sg-r" checked><span class="choice__body"><span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="#i-scales"/></svg></span><span class="choice__text"><span class="choice__title">Civil Law</span><span class="choice__desc">Selected state</span></span><span class="choice__dot" aria-hidden="true"></span></span></label>
+        <label class="choice"><input type="radio" name="sg-r"><span class="choice__body"><span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="choice__text"><span class="choice__title">Commercial Law</span><span class="choice__desc">Default state</span></span><span class="choice__dot" aria-hidden="true"></span></span></label>
+        <div class="lang-switch" role="group" aria-label="Language switcher"><button type="button" aria-pressed="true">ع</button><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="false">FR</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SURFACES ============================ -->
+<section class="sg-sec theme-light" id="surfaces">
+  <div class="container">
+    <h2>Surfaces &amp; accordion</h2>
+    <div class="sg-split">
+      <div class="sg-panel theme-dark">
+        <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-shield-lock"/></svg></span>
+        <h3>Card on navy</h3>
+        <p style="color:var(--fg-muted)">Cards use <span class="sg-code">--card-bg</span> and <span class="sg-code">--line</span>; hover adds a 6px lift, a gold border and a pointer-follow glow.</p>
+      </div>
+      <div class="acc" style="align-self:start">
+        <div class="acc__item"><h3><button type="button" class="acc__trigger" id="sg-q1" aria-expanded="true" aria-controls="sg-a1"><span>Accordion item (open)</span><span class="acc__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span></button></h3><div class="acc__panel is-open" id="sg-a1" role="region" aria-labelledby="sg-q1"><div class="acc__inner"><div><p>Animated with grid-template-rows; closed panels are not focusable.</p></div></div></div></div>
+        <div class="acc__item"><h3><button type="button" class="acc__trigger" id="sg-q2" aria-expanded="false" aria-controls="sg-a2"><span>Accordion item (closed)</span><span class="acc__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"/></svg></span></button></h3><div class="acc__panel" id="sg-a2" role="region" aria-labelledby="sg-q2"><div class="acc__inner"><div><p>Second panel.</p></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ICONS ============================ -->
+<section class="sg-sec theme-dark" id="icons">
+  <div class="container">
+    <h2>Icons</h2>
+    <p>Custom 24px line icons (1.6 stroke, round caps) in one inline SVG sprite, so they inherit <span class="sg-code">currentColor</span> and need no extra requests. Directional icons carry <span class="sg-code">.icon--dir</span> and flip in RTL.</p>
+    <div class="sg-icons" id="sg-icons"></div>
+  </div>
+</section>
+
+<!-- ============================ RULES ============================ -->
+<section class="sg-sec theme-light" id="rules">
+  <div class="container">
+    <h2>Rules of the system</h2>
+    <ul class="sg-rules">
+      <li>Section themes: <code>.theme-dark</code> · <code>.theme-navy</code> · <code>.theme-deep</code> · <code>.theme-light</code> · <code>.theme-ivory-deep</code>. Alternate dark and light down the page.</li>
+      <li>Use CSS <b>logical properties</b> only (<code>margin-inline</code>, <code>inset-inline-start</code>, <code>text-align:start</code>) so RTL needs no overrides. Flip arrows with <code>.icon--dir</code>.</li>
+      <li>Never letter-space or upper-case Arabic: use <code>--tracking-caps</code> and <code>--caps</code>, which the Arabic scope sets to <code>0</code> / <code>none</code>.</li>
+      <li>Phone numbers and Latin names inside Arabic copy are isolated with <code>.phone</code> / <code>.ltr</code>.</li>
+      <li>Add <code>.reveal</code> for scroll entrances; add <code>data-glow</code> to cards for the pointer glow. Both are progressive and respect reduced motion.</li>
+      <li>Decorative containers use <code>overflow: clip</code> (not <code>hidden</code>) so focus can never scroll them sideways.</li>
+      <li>All text/background pairs are checked against WCAG AA by <code>node tools/build.js</code>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/styleguide.js" defer></script>
+</body>
+</html>

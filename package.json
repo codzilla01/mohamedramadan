@@ -1,0 +1,13 @@
+{
+  "name": "mohamed-ramadan-law-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mohamed Ramadan — Protection & Defense Law Firm and Legal Consultancy. Static, dependency-free, trilingual (AR/EN/FR).",
+  "scripts": {
+    "build": "node tools/build.js",
+    "check": "node tools/build.js --check",
+    "serve": "node tools/serve.js 5173",
+    "serve:csp": "node tools/serve.js 5174 --csp"
+  },
+  "engines": { "node": ">=18" }
+}

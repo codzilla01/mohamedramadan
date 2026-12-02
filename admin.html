@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#081426">
+  <title>إدارة محتوى الموقع | محمد رمضان</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <a class="admin-brand" href="index.html" aria-label="العودة إلى الموقع">
+      <span class="admin-mark">§</span><span><strong>الحماية والدفاع</strong><small>إدارة محتوى الموقع</small></span>
+    </a>
+    <div class="admin-actions">
+      <span class="save-state" id="save-state" role="status" aria-live="polite">جارٍ تحميل المحتوى…</span>
+      <a class="admin-button admin-button--quiet" href="index.html" target="_blank" rel="noopener">معاينة الموقع ↗</a>
+      <button class="admin-button admin-button--quiet" type="button" id="export-button">تنزيل ملف النشر</button>
+      <button class="admin-button" type="button" id="publish-button">نشر مباشر على الموقع</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-intro">
+      <div>
+        <p class="admin-kicker">لوحة إدارة المحتوى</p>
+        <h1>عدّل محتوى موقعك</h1>
+        <p>حرّر النصوص بالعربية والإنجليزية والفرنسية، حدّث الصور وبيانات التواصل، ثم نزّل ملف المحتوى للنشر.</p>
+      </div>
+      <div class="admin-notice"><strong>طريقة النشر</strong><span>التعديلات تُحفظ كمسودة في هذا المتصفح. لن تظهر للزوار حتى ترفع الملف المنزّل <code>content-overrides.json</code> إلى مجلد <code>js</code> على الاستضافة وتستبدل الملف الموجود.</span></div>
+    </section>
+
+    <section class="admin-tools" aria-label="أدوات المحتوى">
+      <label class="admin-search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="ابحث في النصوص أو المفاتيح… (Ctrl+K)" autocomplete="off"></label>
+      <div class="admin-filters" role="group" aria-label="تصفية العرض">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="تصفية اللغة">
+          <button type="button" class="chip-btn is-active" data-lang="all">كل اللغات</button>
+          <button type="button" class="chip-btn" data-lang="ar">العربية</button>
+          <button type="button" class="chip-btn" data-lang="en">EN</button>
+          <button type="button" class="chip-btn" data-lang="fr">FR</button>
+        </div>
+        <button type="button" class="chip-btn chip-btn--outline" id="modified-only-btn" aria-pressed="false">المعدّلة فقط</button>
+      </div>
+      <div class="admin-tool-buttons">
+        <button class="admin-button admin-button--quiet-dark" type="button" id="import-button">استيراد ملف</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="admin-button admin-button--danger" type="button" id="reset-button">إلغاء التعديلات</button>
+      </div>
+    </section>
+
+    <div class="admin-layout">
+      <nav class="admin-sidebar" id="category-nav" aria-label="أقسام المحتوى"></nav>
+      <div class="admin-main">
+        <section class="admin-card reports-card" id="reports-card">
+          <div class="card-heading">
+            <div>
+              <p class="admin-kicker">التقارير والإحصائيات</p>
+              <h2>زيارات الموقع والأقسام الأكثر تفاعلاً</h2>
+            </div>
+            <div class="reports-actions">
+              <span class="analytics-source" id="analytics-source">جارٍ التحميل…</span>
+              <button class="admin-button admin-button--quiet-dark" type="button" id="refresh-reports-btn">تحديث</button>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <article class="kpi-box">
+              <span class="kpi-label">إجمالي زيارات الموقع</span>
+              <strong class="kpi-value" id="kpi-total-visits">0</strong>
+            </article>
+            <article class="kpi-box kpi-box--accent">
+              <span class="kpi-label">أكثر قسم تمت زيارته</span>
+              <strong class="kpi-value" id="kpi-top-section">—</strong>
+              <small class="kpi-sub" id="kpi-top-section-count"></small>
+            </article>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <h3>الزيارات حسب القسم</h3>
+              <div class="chart-body" id="sections-chart"></div>
+            </div>
+            <div class="chart-panel">
+              <h3>الزيارات اليومية (آخر 7 أيام)</h3>
+              <div class="chart-body" id="daily-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-card" id="settings-card">
+          <div class="card-heading"><div><p class="admin-kicker">إعدادات الموقع</p><h2>بيانات التواصل</h2></div><span class="card-count">تظهر في روابط الاتصال وواتساب</span></div>
+          <div class="settings-grid">
+            <label class="setting-field"><span>رقم الهاتف</span><input id="setting-phone" type="tel" dir="ltr" placeholder="+20 10 00000000"></label>
+            <label class="setting-field"><span>رقم واتساب</span><input id="setting-whatsapp" type="tel" dir="ltr" placeholder="+20 10 00000000"></label>
+            <label class="setting-field"><span>البريد الإلكتروني <small>اتركه فارغًا لإخفائه</small></span><input id="setting-email" type="email" dir="ltr" placeholder="office@example.com"></label>
+            <label class="setting-field"><span>لغة رسائل واتساب</span><select id="setting-messageLanguage"><option value="ui">لغة الموقع</option><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+          </div>
+        </section>
+
+        <section class="admin-card" id="images-card">
+          <div class="card-heading"><div><p class="admin-kicker">الصور</p><h2>صور الموقع</h2></div><span class="card-count">يمكن استخدام رابط صورة أو رفع صورة</span></div>
+          <div class="image-grid">
+            <article class="image-editor">
+              <div class="image-preview image-preview--portrait" id="portrait-preview"><span>الصورة الشخصية</span></div>
+              <div class="image-controls"><label class="setting-field"><span>الصورة الشخصية</span><input id="image-portrait" type="text" dir="ltr" placeholder="assets/img/portrait-640.jpg أو مسار من موقعك"></label><label class="upload-button">اختيار صورة من الجهاز<input type="file" id="upload-portrait" accept="image/jpeg,image/png,image/webp" hidden></label><p>تُستخدم صورة واحدة في الواجهة الرئيسية وبطاقة النبذة. تُصغّر الصورة المرفوعة وتُضمّن داخل ملف النشر. استخدم صورة مرفوعة أو مسارًا على موقعك.</p></div>
+            </article>
+            <article class="image-editor">
+              <div class="image-preview image-preview--social" id="social-preview"><span>صورة المشاركة</span></div>
+              <div class="image-controls"><label class="setting-field"><span>صورة المشاركة الاجتماعية</span><input id="image-social" type="text" dir="ltr" placeholder="assets/img/og-image.jpg أو مسار من موقعك"></label><label class="upload-button">اختيار صورة من الجهاز<input type="file" id="upload-social" accept="image/jpeg,image/png,image/webp" hidden></label><p>تظهر عند مشاركة رابط الموقع، إذا كان وسم صورة المشاركة مضافًا إلى الصفحة.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="admin-card copy-card">
+          <div class="card-heading">
+            <div><p class="admin-kicker">تحرير النصوص</p><h2 id="section-title">محتوى الموقع</h2></div>
+            <div class="copy-card-actions">
+              <span class="card-count" id="result-count"></span>
+              <button class="admin-button" type="button" id="add-faq-btn">+ إضافة سؤال جديد</button>
+            </div>
+          </div>
+          <div class="quick-add-box" id="quick-add-box" hidden>
+            <h3>إضافة سؤال شائع جديد</h3>
+            <div class="quick-add-grid">
+              <label class="setting-field"><span>السؤال (بالعربية)</span><input type="text" id="new-faq-q-ar" placeholder="مثال: ما هي أتعاب الاستشارة؟"></label>
+              <label class="setting-field"><span>الإجابة (بالعربية)</span><textarea id="new-faq-a-ar" rows="2" placeholder="اكتب الإجابة المختصرة هنا…"></textarea></label>
+            </div>
+            <div class="quick-add-actions">
+              <button class="admin-button" type="button" id="save-new-faq-btn">حفظ السؤال</button>
+              <button class="admin-button admin-button--quiet-dark" type="button" id="cancel-new-faq-btn">إلغاء</button>
+            </div>
+          </div>
+          <p class="editor-help">كل حقل مرتبط بنص ظاهر في الموقع. نصوص المقالات تقبل وسوم HTML بسيطة مثل <code>&lt;p&gt;</code> و<code>&lt;ul&gt;</code>.</p>
+          <div class="copy-list" id="copy-list"></div>
+          <p class="empty-state" id="empty-state" hidden>لا توجد نصوص تطابق البحث.</p>
+        </section>
+      </div>
+    </div>
+    <footer class="admin-footer">المعاينة تعرض تغييرات هذا المتصفح فقط. لنشرها لجميع الزوار، ارفع ملف JSON بعد تنزيله من اللوحة.</footer>
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/i18n/ar.js" defer></script>
+  <script src="js/i18n/en.js" defer></script>
+  <script src="js/i18n/fr.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
