@@ -9,6 +9,7 @@
   var GATE_HASH = 'ba767e38b55f7e37d11cd663ac476d610cb74559f41cf52e1d21509175ab0715'; // sha256('mr-admin-gate-v1|' + password)
   var SESSION_KEY = 'mr-admin-session-v1';
   var ATTEMPTS_KEY = 'mr-admin-gate-attempts-v1';
+  var REMEMBER_KEY = 'mr-admin-gate-remember-v1';
   var SESSION_HOURS = 12;
   var MAX_FAILS = 5;
   var LOCK_MS = 60 * 1000;
@@ -95,9 +96,34 @@
     var exp = Date.now() + SESSION_HOURS * 60 * 60 * 1000;
     var data = JSON.stringify({ exp: exp, sig: sha256Hex(GATE_HASH + '|' + exp) });
     try { (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, data); } catch (e) {}
+    try { localStorage.setItem(REMEMBER_KEY, remember ? '1' : '0'); } catch (e) {}
+  }
+  function preferredRemember() {
+    try { return localStorage.getItem(REMEMBER_KEY) === '1'; } catch (e) { return false; }
   }
   function clearSession() {
     try { sessionStorage.removeItem(SESSION_KEY); localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  var lockTicker = null;
+  function tickLock() {
+    if (!submitBtn) return;
+    var attempts = readAttempts();
+    var left = attempts.lockUntil ? attempts.lockUntil - Date.now() : 0;
+    if (left <= 0) {
+      submitBtn.classList.remove('auth-submit--success');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'دخول إلى اللوحة';
+      if (lockTicker) { clearInterval(lockTicker); lockTicker = null; }
+      if (errorBox && !errorBox.hidden && /مقفل/.test(errorBox.textContent)) clearError();
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'مقفل — ' + Math.ceil(left / 1000) + ' ث';
+  }
+  function startLockTicker() {
+    tickLock();
+    if (!lockTicker) lockTicker = setInterval(tickLock, 500);
   }
 
   /* ---------- wrong-password throttling ---------- */
@@ -107,8 +133,9 @@
   function saveAttempts(v) { try { localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(v)); } catch (e) {} }
 
   /* ---------- UI ---------- */
-  var gate, input, errorBox, submitBtn, rememberBox;
+  var gate, input, errorBox, noteBox, submitBtn, rememberBox, toggleBtn;
   var protectedNodes = [];
+  var successTimer = null;
 
   function collectProtected() {
     protectedNodes = [];
@@ -120,43 +147,99 @@
   function setProtectedHidden(hidden) {
     protectedNodes.forEach(function (el) { el.hidden = hidden; });
   }
+  function setInvalid(invalid) {
+    if (!input) return;
+    if (invalid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
   function showError(msg) {
+    if (noteBox) noteBox.hidden = true;
     if (!errorBox) return;
     errorBox.textContent = msg;
     errorBox.hidden = false;
+    setInvalid(true);
+    // restart the shake animation when the same message repeats
+    errorBox.style.animation = 'none';
+    void errorBox.offsetWidth;
+    errorBox.style.animation = '';
   }
-  function clearError() { if (errorBox) { errorBox.hidden = true; errorBox.textContent = ''; } }
-
-  function unlock(focusTarget) {
+  function clearError() {
+    if (!errorBox) return;
+    errorBox.hidden = true;
+    errorBox.textContent = '';
+    setInvalid(false);
+  }
+  function resetButton() {
+    if (!submitBtn) return;
+    clearSuccess();
+    var attempts = readAttempts();
+    if (attempts.lockUntil && Date.now() < attempts.lockUntil) { startLockTicker(); return; }
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'دخول إلى اللوحة';
+  }
+  function successButton() {
+    if (!submitBtn) return;
+    submitBtn.classList.add('auth-submit--success');
+    submitBtn.innerHTML = '<span class="auth-spinner" aria-hidden="true"></span>تم التحقق — جارٍ فتح اللوحة…';
+  }
+  function clearSuccess() {
+    if (!submitBtn) return;
+    submitBtn.classList.remove('auth-submit--success');
+    submitBtn.innerHTML = 'دخول إلى اللوحة';
+  }
+  function unlock(announce) {
     setProtectedHidden(false);
-    if (gate) gate.hidden = true;
     document.body.classList.remove('is-locked');
-    if (focusTarget) {
+    var finish = function () {
+      if (gate) gate.hidden = true;
+      document.body.classList.remove('is-unlocking');
+      resetButton();
       var heading = document.querySelector('.admin-intro h1');
       if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    };
+    if (announce) {
+      // brief success state, then hand focus to the dashboard
+      document.body.classList.add('is-unlocking');
+      if (submitBtn) { submitBtn.disabled = true; successButton(); }
+      clearTimeout(successTimer);
+      successTimer = setTimeout(finish, 420);
+    } else {
+      finish();
     }
   }
   function lock() {
     clearSession();
+    clearTimeout(successTimer);
     document.body.classList.add('is-locked');
+    document.body.classList.remove('is-unlocking');
     setProtectedHidden(true);
-    if (gate) {
-      gate.hidden = false;
-      if (input) { input.value = ''; input.focus(); }
-    }
+    if (gate) gate.hidden = false;
+    if (input) input.value = '';
     clearError();
+    if (noteBox) noteBox.hidden = true;
+    resetButton();
+    if (input) { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }
+  }
+
+  function attemptsLeft(attempts) {
+    return Math.max(0, MAX_FAILS - (Number(attempts.fails) || 0));
   }
 
   function submit(event) {
     if (event) event.preventDefault();
-    if (!input) return;
+    if (!input || (submitBtn && submitBtn.disabled)) return;
     var attempts = readAttempts();
     if (attempts.lockUntil && Date.now() < attempts.lockUntil) {
       showError('محاولات كثيرة خاطئة. حاول مجددًا بعد ' + Math.ceil((attempts.lockUntil - Date.now()) / 1000) + ' ثانية.');
+      startLockTicker();
       return;
     }
     var value = input.value.trim();
-    if (!value) { showError('اكتب كلمة السر أولًا.'); return; }
+    if (!value) {
+      showError('اكتب كلمة السر أولًا.');
+      try { input.focus(); } catch (e) {}
+      return;
+    }
     if (sha256Hex('mr-admin-gate-v1|' + value) === GATE_HASH) {
       saveAttempts({ fails: 0, lockUntil: 0 });
       createSession(!!(rememberBox && rememberBox.checked));
@@ -169,31 +252,62 @@
       attempts.fails = 0;
       attempts.lockUntil = Date.now() + LOCK_MS;
       showError('محاولات كثيرة خاطئة. الدخول مقفل لمدة دقيقة.');
+      saveAttempts(attempts);
+      startLockTicker();
     } else {
-      showError('كلمة السر غير صحيحة. المحاولات المتبقية: ' + (MAX_FAILS - attempts.fails) + '.');
+      showError('كلمة السر غير صحيحة. المحاولات المتبقية: ' + attemptsLeft(attempts) + '.');
+      saveAttempts(attempts);
     }
-    saveAttempts(attempts);
     input.select();
+  }
+
+  function bindToggle() {
+    if (!toggleBtn || !input) return;
+    toggleBtn.addEventListener('click', function () {
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      var end = input.value.length;
+      try { input.setSelectionRange(end, end); } catch (e) {}
+    });
   }
 
   function init() {
     gate = document.getElementById('admin-gate');
     input = document.getElementById('admin-gate-password');
     errorBox = document.getElementById('admin-gate-error');
+    noteBox = document.getElementById('admin-gate-note');
     submitBtn = document.getElementById('admin-gate-submit');
     rememberBox = document.getElementById('admin-gate-remember');
+    toggleBtn = document.getElementById('admin-gate-toggle');
     collectProtected();
 
     if (!gate) return; // no gate markup: leave the page as-is
+    bindToggle();
     var form = document.getElementById('admin-gate-form');
     if (form) form.addEventListener('submit', submit);
     if (submitBtn && !form) submitBtn.addEventListener('click', submit);
+    // typing clears the error styling so the form never looks "stuck" in red
+    if (input) input.addEventListener('input', function () { if (errorBox && !errorBox.hidden) clearError(); });
 
     var logout = document.getElementById('admin-logout');
     if (logout) logout.addEventListener('click', function () { lock(); });
 
+    if (rememberBox) {
+      rememberBox.checked = preferredRemember();
+      rememberBox.addEventListener('change', function () {
+        try { localStorage.setItem(REMEMBER_KEY, rememberBox.checked ? '1' : '0'); } catch (e) {}
+      });
+    }
+
     if (hasSession()) { unlock(false); }
-    else { lock(); }
+    else {
+      lock();
+      var attempts = readAttempts();
+      if (attempts.lockUntil && Date.now() < attempts.lockUntil) startLockTicker();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
