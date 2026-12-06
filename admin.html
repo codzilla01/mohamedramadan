@@ -48,6 +48,7 @@
     <div class="admin-actions">
       <span class="save-state" id="save-state" role="status" aria-live="polite"></span>
       <a class="admin-button admin-button--quiet" href="index.html" target="_blank" rel="noopener">معاينة الموقع ↗</a>
+      <button class="admin-button admin-button--quiet" type="button" id="admin-change-password">تغيير كلمة السر</button>
       <button class="admin-button admin-button--quiet" type="button" id="admin-logout">تسجيل الخروج</button>
     </div>
   </header>
@@ -168,6 +169,51 @@
     <footer class="admin-footer">المعاينة تعرض تغييرات هذا المتصفح فقط؛ تُحفظ المسودة محليًا في متصفحك.</footer>
     <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
   </main>
+
+  <dialog class="pwd-dialog" id="admin-password-dialog" aria-labelledby="pwd-title">
+    <form class="pwd-dialog__card" id="admin-password-form" novalidate>
+      <header class="pwd-dialog__head">
+        <span class="pwd-dialog__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm3 8H9V6a3 3 0 0 1 6 0v3Z" fill="currentColor"/></svg>
+        </span>
+        <div>
+          <h2 id="pwd-title">تغيير كلمة سر لوحة الإدارة</h2>
+          <p class="pwd-dialog__state" id="pwd-state">كلمة السر الحالية: الكلمة الافتراضية للموقع.</p>
+        </div>
+        <button class="pwd-dialog__close" type="button" id="pwd-close" aria-label="إغلاق النافذة">×</button>
+      </header>
+
+      <div class="pwd-dialog__body">
+        <label class="pwd-field" for="pwd-current">
+          <span>كلمة السر الحالية</span>
+          <input id="pwd-current" type="password" dir="ltr" autocomplete="current-password" spellcheck="false">
+        </label>
+        <label class="pwd-field" for="pwd-new">
+          <span>كلمة السر الجديدة</span>
+          <input id="pwd-new" type="password" dir="ltr" autocomplete="new-password" spellcheck="false">
+        </label>
+        <div class="pwd-strength" id="pwd-strength" role="meter" aria-label="قوة كلمة السر" aria-valuemin="0" aria-valuemax="4" hidden>
+          <i></i><i></i><i></i><i></i><span></span>
+        </div>
+        <p class="pwd-hint">10 أحرف على الأقل، مع حروف وأرقام. الحروف الكبيرة والصغيرة والرموز تزيد القوة.</p>
+        <label class="pwd-field" for="pwd-confirm">
+          <span>تأكيد كلمة السر الجديدة</span>
+          <input id="pwd-confirm" type="password" dir="ltr" autocomplete="new-password" spellcheck="false">
+        </label>
+
+        <p class="pwd-note pwd-note--warn">التغيير هنا يُحفظ على هذا المتصفح فقط لأن الموقع صفحات ثابتة. لتثبيته لجميع الأجهزة غيّر كلمة السر الافتراضية في ملف <code>js/admin-gate.js</code> على الاستضافة.</p>
+
+        <p class="pwd-msg pwd-msg--error" id="pwd-error" role="alert" hidden></p>
+        <p class="pwd-msg pwd-msg--success" id="pwd-success" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <footer class="pwd-dialog__foot">
+        <button class="admin-button" type="submit" id="pwd-save">حفظ كلمة السر</button>
+        <button class="admin-button admin-button--quiet-dark" type="button" id="pwd-cancel">إغلاق</button>
+        <button class="pwd-reset-link" type="button" id="pwd-reset-default" hidden>استعادة كلمة السر الافتراضية</button>
+      </footer>
+    </form>
+  </dialog>
 
   <script src="js/config.js" defer></script>
   <script src="js/i18n/ar.js" defer></script>
