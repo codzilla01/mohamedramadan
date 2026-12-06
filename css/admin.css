@@ -29,6 +29,7 @@
 .save-state::before {
   content: ""; width: 7px; height: 7px; border-radius: 50%; background: #56b881; flex-shrink: 0;
 }
+.save-state:empty { display: none; }
 .save-state.is-dirty { background: rgba(201, 169, 110, .16); color: #f0dcb4; }
 .save-state.is-dirty::before { background: #e7c076; box-shadow: 0 0 0 3px rgba(231, 192, 118, .25); }
 
