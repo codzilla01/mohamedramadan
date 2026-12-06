@@ -195,7 +195,9 @@ The dashboard is protected by a password gate (see `js/admin-gate.js`): visitors
 
 Because the site is static, this gate is a deterrent, not server-side security: anyone who can open admin.html can read the page source. The dashboard has no download or direct-publish buttons and never writes files on the hosting account, so the gate only protects the editing UI.
 
-To change the password, edit `GATE_HASH` in `js/admin-gate.js`. Generate the new fingerprint with:
+The dashboard also has a «تغيير كلمة السر» button in the toolbar. It opens a dialog that asks for the current password, validates the new one (at least 10 characters, letters and numbers, with a live strength meter), stores only its fingerprint, and signs the session again so the administrator stays logged in.
+
+Because the site is static, a password changed from the dashboard applies to **that browser only** (it is kept in the browser's local storage and can be restored with «استعادة كلمة السر الافتراضية» in the dialog). To change the password for every device, edit `GATE_HASH` in `js/admin-gate.js` and generate the fingerprint with:
 
 ```bash
 node -e "const c=require('crypto');console.log(c.createHash('sha256').update('mr-admin-gate-v1|NEW_PASSWORD','utf8').digest('hex'))"

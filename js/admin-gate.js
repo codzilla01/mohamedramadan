@@ -10,9 +10,28 @@
   var SESSION_KEY = 'mr-admin-session-v1';
   var ATTEMPTS_KEY = 'mr-admin-gate-attempts-v1';
   var REMEMBER_KEY = 'mr-admin-gate-remember-v1';
+  var CUSTOM_HASH_KEY = 'mr-admin-gate-custom-hash-v1'; // set from the dashboard «تغيير كلمة السر» dialog
   var SESSION_HOURS = 12;
   var MAX_FAILS = 5;
   var LOCK_MS = 60 * 1000;
+
+  /* ---------- current password fingerprint ----------
+     A password changed from the dashboard overrides the built-in one **in this browser only**.
+     The dashboard is a static page, so a change cannot be saved into the hosted files;
+     see the note shown in the change-password dialog. */
+  function activeHash() {
+    try {
+      var stored = localStorage.getItem(CUSTOM_HASH_KEY);
+      if (stored && /^[a-f0-9]{64}$/.test(stored)) return stored;
+    } catch (e) {}
+    return GATE_HASH;
+  }
+  function isCustomPassword() {
+    try { return !!localStorage.getItem(CUSTOM_HASH_KEY); } catch (e) { return false; }
+  }
+  function saveCustomHash(hash) { try { localStorage.setItem(CUSTOM_HASH_KEY, hash); } catch (e) {} }
+  function clearCustomHash() { try { localStorage.removeItem(CUSTOM_HASH_KEY); } catch (e) {} }
+  function hashOf(password) { return sha256Hex('mr-admin-gate-v1|' + password); }
 
   /* ---------- SHA-256 (UTF-8), dependency-free ---------- */
   function rotr(v, n) { return ((v >>> n) | (v << (32 - n))) >>> 0; }
@@ -88,13 +107,13 @@
       if (!raw) return false;
       var data = JSON.parse(raw);
       if (!data || !data.exp || Date.now() > data.exp) return false;
-      return data.sig === sha256Hex(GATE_HASH + '|' + data.exp);
+      return data.sig === sha256Hex(activeHash() + '|' + data.exp);
     } catch (e) { return false; }
   }
   function hasSession() { return readSession(sessionStorage) || readSession(localStorage); }
   function createSession(remember) {
     var exp = Date.now() + SESSION_HOURS * 60 * 60 * 1000;
-    var data = JSON.stringify({ exp: exp, sig: sha256Hex(GATE_HASH + '|' + exp) });
+    var data = JSON.stringify({ exp: exp, sig: sha256Hex(activeHash() + '|' + exp) });
     try { (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, data); } catch (e) {}
     try { localStorage.setItem(REMEMBER_KEY, remember ? '1' : '0'); } catch (e) {}
   }
@@ -240,7 +259,7 @@
       try { input.focus(); } catch (e) {}
       return;
     }
-    if (sha256Hex('mr-admin-gate-v1|' + value) === GATE_HASH) {
+    if (hashOf(value) === activeHash()) {
       saveAttempts({ fails: 0, lockUntil: 0 });
       createSession(!!(rememberBox && rememberBox.checked));
       clearError();
@@ -274,6 +293,160 @@
     });
   }
 
+  /* ---------- change-password dialog (opened from the dashboard) ---------- */
+  var pwdDialog = null, pwdReturnFocus = null;
+
+  function openPasswordDialog() {
+    if (!pwdDialog) return;
+    pwdReturnFocus = document.activeElement;
+    resetPasswordForm();
+    if (typeof pwdDialog.showModal === 'function') { try { pwdDialog.showModal(); } catch (e) { pwdDialog.setAttribute('open', ''); } }
+    else pwdDialog.setAttribute('open', '');
+    var current = document.getElementById('pwd-current');
+    if (current) { try { current.focus({ preventScroll: true }); } catch (e) { current.focus(); } }
+  }
+  function closePasswordDialog() {
+    if (!pwdDialog) return;
+    if (typeof pwdDialog.close === 'function') { try { pwdDialog.close(); } catch (e) { pwdDialog.removeAttribute('open'); } }
+    else pwdDialog.removeAttribute('open');
+    if (pwdReturnFocus && typeof pwdReturnFocus.focus === 'function') {
+      try { pwdReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    pwdReturnFocus = null;
+  }
+  function pwdEl(id) { return document.getElementById(id); }
+  function setPwdText(id, text, live) {
+    var el = pwdEl(id);
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+    if (live) { el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); }
+  }
+  function markField(field, invalid) {
+    if (!field) return;
+    if (invalid) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+  function resetPasswordForm() {
+    ['pwd-current', 'pwd-new', 'pwd-confirm'].forEach(function (id) { var el = pwdEl(id); if (el) el.value = ''; });
+    ['pwd-current', 'pwd-new', 'pwd-confirm'].forEach(function (id) { markField(pwdEl(id), false); });
+    setPwdText('pwd-error', '');
+    setPwdText('pwd-success', '');
+    var strength = pwdEl('pwd-strength');
+    if (strength) { strength.hidden = true; strength.removeAttribute('data-level'); strength.querySelector('span').textContent = ''; }
+    var resetBtn = pwdEl('pwd-reset-default');
+    if (resetBtn) resetBtn.hidden = !isCustomPassword();
+    var state = pwdEl('pwd-state');
+    if (state) state.textContent = isCustomPassword() ? 'كلمة السر الحالية: كلمة خاصة تم تعيينها من هذا المتصفح.' : 'كلمة السر الحالية: الكلمة الافتراضية للموقع.';
+    var submit = pwdEl('pwd-save');
+    if (submit) { submit.disabled = false; submit.textContent = 'حفظ كلمة السر'; }
+  }
+  function passwordProblem(newPw) {
+    if (newPw.length < 10) return 'كلمة السر الجديدة قصيرة جدًا: استخدم 10 أحرف على الأقل.';
+    if (!/[A-Za-z]/.test(newPw) || !/[0-9]/.test(newPw)) return 'اجمع بين الحروف والأرقام في كلمة السر الجديدة.';
+    return '';
+  }
+  function scorePassword(pw) {
+    var score = 0;
+    if (pw.length >= 10) score++;
+    if (pw.length >= 14) score++;
+    if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+    if (/(.)\1{2,}/.test(pw)) score--;
+    return Math.max(0, Math.min(4, score));
+  }
+  function updateStrength() {
+    var field = pwdEl('pwd-new');
+    var box = pwdEl('pwd-strength');
+    if (!field || !box) return;
+    var pw = field.value;
+    if (!pw) { box.hidden = true; box.removeAttribute('data-level'); return; }
+    var level = scorePassword(pw);
+    box.hidden = false;
+    box.setAttribute('data-level', String(level));
+    var labels = ['ضعيفة جدًا', 'ضعيفة', 'متوسطة', 'جيدة', 'قوية'];
+    box.querySelector('span').textContent = 'قوة كلمة السر: ' + labels[level];
+    box.setAttribute('aria-valuenow', String(level));
+  }
+  function savePassword(event) {
+    if (event) event.preventDefault();
+    var cur = pwdEl('pwd-current'), next = pwdEl('pwd-new'), conf = pwdEl('pwd-confirm');
+    if (!cur || !next || !conf) return;
+    setPwdText('pwd-error', '');
+    setPwdText('pwd-success', '');
+    [cur, next, conf].forEach(function (f) { markField(f, false); });
+
+    if (!cur.value) { markField(cur, true); setPwdText('pwd-error', 'اكتب كلمة السر الحالية أولًا.'); cur.focus(); return; }
+    if (hashOf(cur.value.trim()) !== activeHash()) { markField(cur, true); setPwdText('pwd-error', 'كلمة السر الحالية غير صحيحة.'); cur.select(); return; }
+    var problem = passwordProblem(next.value);
+    if (problem) { markField(next, true); setPwdText('pwd-error', problem); next.focus(); return; }
+    if (next.value !== conf.value) { markField(conf, true); setPwdText('pwd-error', 'التأكيد لا يطابق كلمة السر الجديدة.'); conf.focus(); return; }
+    if (hashOf(next.value) === activeHash()) { markField(next, true); setPwdText('pwd-error', 'الكلمة الجديدة مطابقة للحالية؛ اختر كلمة مختلفة.'); next.focus(); return; }
+
+    var submit = pwdEl('pwd-save');
+    saveCustomHash(hashOf(next.value));
+    clearSession();
+    createSession(preferredRemember());
+    saveAttempts({ fails: 0, lockUntil: 0 });
+    [cur, next, conf].forEach(function (f) { f.value = ''; });
+    updateStrength();
+    setPwdText('pwd-success', 'تم تغيير كلمة السر على هذا المتصفح. سجّل الدخول بها في المرة القادمة.');
+    var resetBtn = pwdEl('pwd-reset-default');
+    if (resetBtn) resetBtn.hidden = false;
+    var state = pwdEl('pwd-state');
+    if (state) state.textContent = 'كلمة السر الحالية: كلمة خاصة تم تعيينها من هذا المتصفح.';
+    if (submit) { submit.disabled = false; submit.textContent = 'حفظ كلمة السر'; }
+    showToast('تم تغيير كلمة السر على هذا المتصفح');
+    var success = pwdEl('pwd-success');
+    if (success) success.focus && success.focus();
+  }
+  function restoreDefaultPassword() {
+    if (!window.confirm('استعادة كلمة السر الافتراضية؟ ستعود الكلمة القديمة المعتمدة في ملفات الموقع.')) return;
+    clearCustomHash();
+    clearSession();
+    resetPasswordForm();
+    setPwdText('pwd-success', 'تمت استعادة كلمة السر الافتراضية. سجّل الدخول بها في المرة القادمة.');
+    showToast('تمت استعادة كلمة السر الافتراضية');
+  }
+  function showToast(msg) {
+    var toast = document.getElementById('admin-toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(function () { toast.hidden = true; }, 3200);
+  }
+  function initPasswordDialog() {
+    if (!pwdEl('admin-password-dialog')) return;
+    pwdDialog = pwdEl('admin-password-dialog');
+    var openBtn = document.getElementById('admin-change-password');
+    if (openBtn) openBtn.addEventListener('click', openPasswordDialog);
+    var form = pwdEl('admin-password-form');
+    if (form) form.addEventListener('submit', savePassword);
+    ['pwd-current', 'pwd-new', 'pwd-confirm'].forEach(function (id) {
+      var el = pwdEl(id);
+      if (el) el.addEventListener('input', function () {
+        markField(el, false);
+        if (id === 'pwd-new') updateStrength();
+        var err = pwdEl('pwd-error');
+        if (err && !err.hidden) setPwdText('pwd-error', '');
+      });
+    });
+    ['pwd-close', 'pwd-cancel'].forEach(function (id) {
+      var el = pwdEl(id);
+      if (el) el.addEventListener('click', closePasswordDialog);
+    });
+    var resetBtn = pwdEl('pwd-reset-default');
+    if (resetBtn) resetBtn.addEventListener('click', restoreDefaultPassword);
+    // restore focus when the native dialog is dismissed with Esc
+    pwdDialog.addEventListener('close', function () {
+      if (pwdReturnFocus && typeof pwdReturnFocus.focus === 'function') {
+        try { pwdReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+    });
+  }
+
   function init() {
     gate = document.getElementById('admin-gate');
     input = document.getElementById('admin-gate-password');
@@ -301,6 +474,8 @@
         try { localStorage.setItem(REMEMBER_KEY, rememberBox.checked ? '1' : '0'); } catch (e) {}
       });
     }
+
+    initPasswordDialog();
 
     if (hasSession()) { unlock(false); }
     else {
