@@ -14,17 +14,31 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin-page">
-  <header class="admin-topbar">
+  <div class="auth-gate" id="admin-gate">
+    <form class="auth-card" id="admin-gate-form" autocomplete="on" novalidate>
+      <span class="auth-mark" aria-hidden="true">§</span>
+      <h1>الدخول إلى لوحة الإدارة</h1>
+      <p>هذه الصفحة محمية بكلمة سر. اكتبها للمتابعة إلى تعديل محتوى الموقع.</p>
+      <label class="setting-field"><span>كلمة السر</span>
+        <input id="admin-gate-password" type="password" name="password" dir="ltr" autocomplete="current-password" required>
+      </label>
+      <label class="setting-field auth-remember"><input id="admin-gate-remember" type="checkbox"> <span>إبقاء الجلسة مفتوحة على هذا المتصفح</span></label>
+      <p class="auth-error" id="admin-gate-error" role="alert" hidden></p>
+      <button class="admin-button auth-submit" type="submit" id="admin-gate-submit">دخول</button>
+    </form>
+  </div>
+  <header class="admin-topbar" hidden>
     <a class="admin-brand" href="index.html" aria-label="العودة إلى الموقع">
       <span class="admin-mark">§</span><span><strong>الحماية والدفاع</strong><small>إدارة محتوى الموقع</small></span>
     </a>
     <div class="admin-actions">
       <span class="save-state" id="save-state" role="status" aria-live="polite">جارٍ تحميل المحتوى…</span>
       <a class="admin-button admin-button--quiet" href="index.html" target="_blank" rel="noopener">معاينة الموقع ↗</a>
+      <button class="admin-button admin-button--quiet" type="button" id="admin-logout">تسجيل الخروج</button>
     </div>
   </header>
 
-  <main class="admin-shell">
+  <main class="admin-shell" hidden>
     <section class="admin-intro">
       <div>
         <p class="admin-kicker">لوحة إدارة المحتوى</p>
@@ -145,6 +159,7 @@
   <script src="js/i18n/ar.js" defer></script>
   <script src="js/i18n/en.js" defer></script>
   <script src="js/i18n/fr.js" defer></script>
+  <script src="js/admin-gate.js" defer></script>
   <script src="js/admin.js" defer></script>
 </body>
 </html>
