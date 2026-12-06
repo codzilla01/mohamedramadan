@@ -447,7 +447,7 @@
       document.getElementById('import-file').addEventListener('change', function (e) { if (e.target.files[0]) importFile(e.target.files[0]); e.target.value = ''; });
       bindUXControls();
       loadReports();
-      renderAll(); setStatus('التعديلات تُحفظ تلقائيًا على هذا الجهاز.', false);
+      renderAll(); setStatus('', false);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
