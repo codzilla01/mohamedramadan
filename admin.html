@@ -15,17 +15,31 @@
 </head>
 <body class="admin-page">
   <div class="auth-gate" id="admin-gate">
-    <form class="auth-card" id="admin-gate-form" autocomplete="on" novalidate>
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="admin-gate-title">
       <span class="auth-mark" aria-hidden="true">§</span>
-      <h1>الدخول إلى لوحة الإدارة</h1>
-      <p>هذه الصفحة محمية بكلمة سر. اكتبها للمتابعة إلى تعديل محتوى الموقع.</p>
-      <label class="setting-field"><span>كلمة السر</span>
-        <input id="admin-gate-password" type="password" name="password" dir="ltr" autocomplete="current-password" required>
-      </label>
-      <label class="setting-field auth-remember"><input id="admin-gate-remember" type="checkbox"> <span>إبقاء الجلسة مفتوحة على هذا المتصفح</span></label>
-      <p class="auth-error" id="admin-gate-error" role="alert" hidden></p>
-      <button class="admin-button auth-submit" type="submit" id="admin-gate-submit">دخول</button>
-    </form>
+      <p class="auth-kicker">الحماية والدفاع — إدارة المحتوى</p>
+      <h1 id="admin-gate-title">الدخول إلى لوحة الإدارة</h1>
+      <p class="auth-intro">هذه الصفحة محمية بكلمة سر. اكتبها للمتابعة إلى تعديل محتوى الموقع.</p>
+      <form id="admin-gate-form" autocomplete="on" novalidate>
+        <div class="auth-field">
+          <label for="admin-gate-password">كلمة السر</label>
+          <div class="auth-input-wrap">
+            <input id="admin-gate-password" type="password" name="password" dir="ltr" autocomplete="current-password"
+                   spellcheck="false" autocapitalize="off" aria-describedby="admin-gate-hint" required>
+            <button class="auth-eye" type="button" id="admin-gate-toggle" aria-label="إظهار كلمة السر" aria-pressed="false" tabindex="-1">
+              <svg class="auth-eye__show" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 5c-5.5 0-9.6 5.2-9.9 6.4a1.3 1.3 0 0 0 0 .8C2.4 13.4 6.5 19 12 19s9.6-5.6 9.9-6.8a1.3 1.3 0 0 0 0-.8C21.6 10.2 17.5 5 12 5Zm0 11a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z" fill="currentColor"/></svg>
+              <svg class="auth-eye__hide" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4.3 3.3 3 4.6l3 3A13 13 0 0 0 2.1 11.2a1.3 1.3 0 0 0 0 .8C2.4 13.4 6.5 19 12 19c1.9 0 3.6-.6 5.1-1.5l2.3 2.3 1.3-1.3-16-16Zm7.7 12.8a4.5 4.5 0 0 1-3.6-1.8l1.4-1.4a2.5 2.5 0 0 0 3.3-3.3l1.4-1.4a4.5 4.5 0 0 1-2.5 7.9Zm0-11c5.5 0 9.6 5.6 9.9 6.8a1.3 1.3 0 0 1 0 .8 14 14 0 0 1-2.7 3.5l-1.3-1.3a12 12 0 0 0 2.1-3c-.7-1.4-3.2-5-8-5-.8 0-1.6.2-2.3.4L8.3 5.9A12 12 0 0 1 12 5.1Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <p class="auth-hint" id="admin-gate-hint">كلمة السر حساسة لحالة الأحرف (A–Z).</p>
+        </div>
+        <label class="auth-remember"><input id="admin-gate-remember" type="checkbox"><span>إبقاء الجلسة مفتوحة على هذا المتصفح</span></label>
+        <p class="auth-note" id="admin-gate-note" role="status" aria-live="polite" hidden></p>
+        <p class="auth-error" id="admin-gate-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit" id="admin-gate-submit">دخول إلى اللوحة</button>
+      </form>
+      <p class="auth-foot">نسيت كلمة السر؟ تواصل مع مسؤول الموقع لتغييرها.</p>
+    </div>
   </div>
   <header class="admin-topbar" hidden>
     <a class="admin-brand" href="index.html" aria-label="العودة إلى الموقع">

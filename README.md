@@ -191,7 +191,7 @@ After the official number and the service/article links were added, the link aud
 
 Open admin.html through the local server (npm run serve) to edit every translated text key, the portrait and social image, and contact settings. Edits are saved as a browser-local draft and preview in that browser, and can be carried between browsers with the Import file button.
 
-The dashboard is protected by a password gate (see `js/admin-gate.js`): visitors must enter the admin password before the editing UI is shown, and a «تسجيل الخروج» button locks the page again. Only a SHA-256 fingerprint of the password is stored in the code, never the password itself. A correct entry keeps the page unlocked for 12 hours in the same tab (or in the same browser if «إبقاء الجلسة مفتوحة» is ticked), and five wrong attempts lock the form for a minute.
+The dashboard is protected by a password gate (see `js/admin-gate.js`): visitors must enter the admin password before the editing UI is shown, and a «تسجيل الخروج» button locks the page again. Only a SHA-256 fingerprint of the password is stored in the code, never the password itself. A correct entry keeps the page unlocked for 12 hours in the same tab (or in the same browser if «إبقاء الجلسة مفتوحة» is ticked); the choice is remembered on the next visit. Five wrong attempts lock the form for a minute, with a live countdown on the button; the error area tells the visitor how many attempts are left, and typing clears the error state.
 
 Because the site is static, this gate is a deterrent, not server-side security: anyone who can open admin.html can read the page source. The dashboard has no download or direct-publish buttons and never writes files on the hosting account, so the gate only protects the editing UI.
 
