@@ -91,7 +91,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
       setStatus('المسودة محفوظة على هذا الجهاز', true);
     } catch (e) {
-      setStatus('تعذّر الحفظ في المتصفح. نزّل ملف النشر لحفظ نسخة.', true);
+      setStatus('تعذّر الحفظ في المتصفح؛ قد لا تُحفظ المسودة بعد إغلاق الصفحة.', true);
     }
   }
   function ensureText(lang) {
@@ -261,7 +261,7 @@
             var data = canvas.toDataURL('image/jpeg', .82);
             if (!content.images) content.images = {};
             content.images[key] = data; save(); renderImage(key); upload.value = '';
-            setStatus('تم تضمين الصورة في المسودة. نزّل ملف النشر لحفظها.', true);
+            setStatus('تم تضمين الصورة في المسودة.', true);
           };
           image.onerror = function () { setStatus('تعذّر قراءة هذه الصورة', true); };
           image.src = reader.result;
@@ -272,14 +272,6 @@
     });
   }
   function renderAll() { renderNav(); renderFields(); updateSettingFields(); bindImages(); }
-  function download() {
-    var blob = new Blob([JSON.stringify(content, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });
-    var url = URL.createObjectURL(blob); var a = document.createElement('a');
-    a.href = url; a.download = 'content-overrides.json'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    setStatus('تم تنزيل content-overrides.json. ارفعه إلى مجلد js في الاستضافة.', true);
-    showToast('تم تنزيل ملف النشر content-overrides.json');
-  }
   function importFile(file) {
     var reader = new FileReader();
     reader.onload = function () {
@@ -442,28 +434,6 @@
         renderReports(local, 'بيانات حقيقية (المتصفح المحلي)');
       });
   }
-  function publishToVercel() {
-    var btn = document.getElementById('publish-button');
-    var token = sessionStorage.getItem('mr-admin-token') || '';
-    btn.disabled = true; btn.textContent = 'جارٍ النشر…';
-    fetch('/api/publish', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ content: content, token: token })
-    })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
-      .then(function (res) {
-        if (!res.ok) throw new Error(res.data.error || 'فشل النشر');
-        setStatus('تم النشر إلى GitHub/Vercel بنجاح.', false);
-        showToast(res.data.message || 'تم النشر بنجاح!');
-      })
-      .catch(function (err) {
-        showToast(err.message || 'تعذّر النشر المباشر؛ يمكنك استخدام تنزيل ملف النشر.');
-      })
-      .finally(function () {
-        btn.disabled = false; btn.textContent = 'نشر مباشر على الموقع';
-      });
-  }
   function start() {
     var url = new URL('js/content-overrides.json', document.baseURI);
     fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('not found'); return r.json(); }).catch(function () { return {}; }).then(function (file) {
@@ -471,8 +441,6 @@
       var draft = {}; try { draft = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
       content = merge(published, draft || {});
       document.getElementById('search').addEventListener('input', function (e) { searchTerm = e.target.value.trim(); renderFields(); });
-      document.getElementById('export-button').addEventListener('click', download);
-      document.getElementById('publish-button').addEventListener('click', publishToVercel);
       document.getElementById('refresh-reports-btn').addEventListener('click', function () { loadReports(); showToast('تم تحديث التقارير'); });
       document.getElementById('reset-button').addEventListener('click', reset);
       document.getElementById('import-button').addEventListener('click', function () { document.getElementById('import-file').click(); });

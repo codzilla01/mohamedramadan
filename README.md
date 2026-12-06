@@ -189,9 +189,9 @@ After the official number and the service/article links were added, the link aud
 
 ## Content dashboard
 
-Open admin.html through the local server (npm run serve) to edit every translated text key, the portrait and social image, and contact settings. Edits are saved as a browser-local draft and preview in that browser. Use the Download publish file button to export content-overrides.json; upload it to the site's js/ folder, replacing the existing file, to publish changes for all visitors. The dashboard can import that JSON file again.
+Open admin.html through the local server (npm run serve) to edit every translated text key, the portrait and social image, and contact settings. Edits are saved as a browser-local draft and preview in that browser, and can be carried between browsers with the Import file button.
 
-This static site has no server-side login or database. The dashboard does not write files on the hosting account; publishing requires replacing the JSON file through the hosting file manager.
+This static site has no server-side login or database, and the dashboard has no download or direct-publish buttons: it never writes files on the hosting account.
 The dashboard and content override workflow were added after the checks documented above; they have not been run through that earlier QA sweep.
 
 ## Maintenance commands
