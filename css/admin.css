@@ -49,17 +49,11 @@
 .admin-button--danger:hover { background: #fdf0ee; border-color: #c8796f; }
 
 .admin-shell { width: min(1480px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 36px; }
-.admin-intro { display: grid; grid-template-columns: 1fr minmax(280px, 440px); gap: 28px; align-items: end; margin-bottom: 24px; }
+.admin-intro { margin-bottom: 24px; }
 .admin-kicker { margin: 0 0 6px; color: #9a783f; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
 .admin-intro h1 { margin: 0 0 8px; color: #0c1d34; font-size: clamp(26px, 3.5vw, 36px); line-height: 1.2; }
 .admin-intro > div:first-child > p:last-child { max-width: 680px; margin: 0; color: #5e6874; line-height: 1.75; font-size: 14px; }
-.admin-notice {
-  display: grid; gap: 5px; padding: 14px 18px;
-  border-inline-start: 3px solid #c9a96e; background: #ebe7de; border-radius: 8px;
-  color: #4c5866; line-height: 1.7; font-size: 12px;
-}
-.admin-notice strong { color: #13243b; font-size: 13px; }
-.admin-notice code, .editor-help code { padding: 1px 6px; background: rgba(8, 20, 38, .07); border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.editor-help code { padding: 1px 6px; background: rgba(8, 20, 38, .07); border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
 
 /* Tools & Filters Bar */
 .admin-tools {
@@ -280,7 +274,6 @@
   .admin-actions { width: 100%; flex-wrap: wrap; }
   .save-state { flex: 1 0 100%; }
   .admin-shell { width: min(100% - 24px, 1480px); padding-top: 20px; }
-  .admin-intro { grid-template-columns: 1fr; gap: 15px; }
   .admin-tools { align-items: stretch; flex-direction: column; }
   .admin-tool-buttons > * { flex: 1; }
   .admin-card { padding: 16px; }
