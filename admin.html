@@ -21,8 +21,6 @@
     <div class="admin-actions">
       <span class="save-state" id="save-state" role="status" aria-live="polite">جارٍ تحميل المحتوى…</span>
       <a class="admin-button admin-button--quiet" href="index.html" target="_blank" rel="noopener">معاينة الموقع ↗</a>
-      <button class="admin-button admin-button--quiet" type="button" id="export-button">تنزيل ملف النشر</button>
-      <button class="admin-button" type="button" id="publish-button">نشر مباشر على الموقع</button>
     </div>
   </header>
 
@@ -31,7 +29,7 @@
       <div>
         <p class="admin-kicker">لوحة إدارة المحتوى</p>
         <h1>عدّل محتوى موقعك</h1>
-        <p>حرّر النصوص بالعربية والإنجليزية والفرنسية، حدّث الصور وبيانات التواصل، ثم نزّل ملف المحتوى للنشر.</p>
+        <p>حرّر النصوص بالعربية والإنجليزية والفرنسية، وحدّث الصور وبيانات التواصل.</p>
       </div>
     </section>
 
@@ -105,7 +103,7 @@
           <div class="image-grid">
             <article class="image-editor">
               <div class="image-preview image-preview--portrait" id="portrait-preview"><span>الصورة الشخصية</span></div>
-              <div class="image-controls"><label class="setting-field"><span>الصورة الشخصية</span><input id="image-portrait" type="text" dir="ltr" placeholder="assets/img/portrait-640.jpg أو مسار من موقعك"></label><label class="upload-button">اختيار صورة من الجهاز<input type="file" id="upload-portrait" accept="image/jpeg,image/png,image/webp" hidden></label><p>تُستخدم صورة واحدة في الواجهة الرئيسية وبطاقة النبذة. تُصغّر الصورة المرفوعة وتُضمّن داخل ملف النشر. استخدم صورة مرفوعة أو مسارًا على موقعك.</p></div>
+              <div class="image-controls"><label class="setting-field"><span>الصورة الشخصية</span><input id="image-portrait" type="text" dir="ltr" placeholder="assets/img/portrait-640.jpg أو مسار من موقعك"></label><label class="upload-button">اختيار صورة من الجهاز<input type="file" id="upload-portrait" accept="image/jpeg,image/png,image/webp" hidden></label><p>تُستخدم صورة واحدة في الواجهة الرئيسية وبطاقة النبذة. تُصغّر الصورة المرفوعة وتُضمّن في المسودة. استخدم صورة مرفوعة أو مسارًا على موقعك.</p></div>
             </article>
             <article class="image-editor">
               <div class="image-preview image-preview--social" id="social-preview"><span>صورة المشاركة</span></div>
@@ -139,7 +137,7 @@
         </section>
       </div>
     </div>
-    <footer class="admin-footer">المعاينة تعرض تغييرات هذا المتصفح فقط. لنشرها لجميع الزوار، ارفع ملف JSON بعد تنزيله من اللوحة.</footer>
+    <footer class="admin-footer">المعاينة تعرض تغييرات هذا المتصفح فقط؛ تُحفظ المسودة محليًا في متصفحك.</footer>
     <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
   </main>
 
